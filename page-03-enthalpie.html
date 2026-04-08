@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enthalpie & Constante K — SciLab QuantumCalc</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --w:#fff;--ow:#f7f6f2;--pa:#fafaf8;
+  --i:#111110;--il:#3a3a38;--im:#78776e;--if:#b8b6ae;
+  --ac:#1a3a5c;--am:#2d5f8a;--al:#ddeaf5;--ap:#f0f6fc;
+  --gr:#1a4a2e;--gl:#d6eed9;
+  --ab:#7a4a00;--al2:#fef3d6;
+  --co:#8a2020;--cl:#fde8e8;
+  --bd:#e8e6df;--bs:#ccc9c0;
+  --ra:10px;--rs:6px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shh:0 4px 12px rgba(0,0,0,.10),0 12px 32px rgba(0,0,0,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--pa);color:var(--i);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+/* ── NAV BAR ── */
+.sq-nav{background:var(--ac);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sq-logo{font-family:'DM Serif Display',serif;font-size:18px;color:#fff;font-style:italic;display:flex;align-items:center;gap:8px}
+.sq-logo-tag{font-family:'DM Mono',monospace;font-size:10px;background:rgba(255,255,255,.15);padding:2px 7px;border-radius:3px;letter-spacing:.06em}
+.sq-nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.sq-nav-links a{color:rgba(255,255,255,.75);font-size:12.5px;padding:5px 10px;border-radius:4px;transition:all .15s}
+.sq-nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sq-nav-links a.active{background:rgba(255,255,255,.18);color:#fff;font-weight:500}
+.sq-gumroad{background:#fff;color:var(--ac);font-size:12px;font-weight:600;padding:6px 14px;border-radius:var(--rs);font-family:'Outfit',sans-serif;cursor:pointer;border:none;transition:all .15s}
+.sq-gumroad:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+/* ── HERO MINI ── */
+.pg-hero{background:var(--w);border-bottom:1px solid var(--bd);padding:40px 24px 32px;text-align:center}
+.pg-hero .pg-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.tag-free{background:var(--gl);color:var(--gr);border:1px solid #a8d8ae}
+.tag-pro{background:var(--al);color:var(--ac);border:1px solid #a8d0f0}
+.pg-hero h1{font-family:'DM Serif Display',serif;font-size:34px;letter-spacing:-.5px;color:var(--i);margin-bottom:8px;line-height:1.15}
+.pg-hero h1 em{font-style:italic;color:var(--ac)}
+.pg-hero p{font-size:14.5px;color:var(--im);max-width:500px;margin:0 auto;font-weight:300;line-height:1.7}
+/* ── CONTAINER ── */
+.pg-wrap{max-width:980px;margin:0 auto;padding:40px 24px}
+/* ── CARD ── */
+.sq-card{background:var(--w);border:1px solid var(--bd);border-radius:var(--ra);padding:24px;box-shadow:var(--sh);margin-bottom:20px}
+.sq-card:hover{box-shadow:var(--shh)}
+/* ── BOUTONS ── */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;padding:10px 22px;border-radius:var(--rs);font-size:13.5px;font-weight:500;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s}
+.btn-primary:hover{background:var(--am);transform:translateY(-1px)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;background:var(--ow);color:var(--il);padding:10px 22px;border-radius:var(--rs);font-size:13.5px;border:1px solid var(--bs);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s}
+.btn-sec:hover{background:var(--w)}
+/* ── CALC INPUT ── */
+.calc-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.calc-field{flex:1;min-width:120px}
+.calc-field label{display:block;font-size:11px;color:var(--im);margin-bottom:4px;font-weight:500;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.calc-field input,.calc-field select{width:100%;padding:8px 11px;font-size:13px;border:1px solid var(--bs);border-radius:var(--rs);background:var(--pa);color:var(--i);font-family:'DM Mono',monospace;outline:none;transition:border-color .15s}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--am);background:var(--w)}
+/* ── RESULT BOX ── */
+.result-box{background:var(--ap);border:1.5px solid var(--am);border-radius:var(--ra);padding:16px 20px;margin-top:12px;display:none}
+.result-box.show{display:block}
+.res-label{font-size:10px;color:var(--am);font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.res-val{font-size:22px;font-weight:600;color:var(--ac);font-family:'DM Mono',monospace}
+.res-sub{font-size:12px;color:var(--im);margin-top:3px}
+/* ── FORMULA BOX ── */
+.formula-box{background:var(--ow);border-left:3px solid var(--ac);padding:10px 14px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ac);border-radius:0 var(--rs) var(--rs) 0;margin:12px 0;line-height:1.7}
+/* ── QUICK EXAMPLES ── */
+.examples-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+.ex-chip{padding:5px 11px;background:var(--ow);border:1px solid var(--bs);border-radius:20px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer;color:var(--il);transition:all .15s}
+.ex-chip:hover{background:var(--ap);border-color:var(--al);color:var(--ac)}
+/* ── ARTICLE ── */
+.article-section{margin-top:40px;padding-top:32px;border-top:1px solid var(--bd)}
+.article-section h2{font-family:'DM Serif Display',serif;font-size:22px;color:var(--i);margin-bottom:10px}
+.article-section h3{font-size:15px;font-weight:600;color:var(--i);margin:16px 0 6px}
+.article-section p{font-size:13.5px;color:var(--il);line-height:1.75;margin-bottom:10px}
+/* ── PRO LOCK ── */
+.pro-lock{background:linear-gradient(135deg,var(--ac),var(--am));border-radius:var(--ra);padding:40px 32px;text-align:center;color:#fff;margin-bottom:28px}
+.lock-icon{font-size:40px;margin-bottom:12px;opacity:.9}
+.pro-lock h2{font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:8px;letter-spacing:-.3px}
+.pro-lock p{font-size:14px;opacity:.8;max-width:420px;margin:0 auto 20px;line-height:1.65}
+.pro-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:20px 0 24px;text-align:left}
+.pf-item{background:rgba(255,255,255,.1);border-radius:var(--rs);padding:10px 14px;font-size:12.5px}
+.pf-item::before{content:'✓ ';opacity:.7}
+.btn-gumroad{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ac);padding:13px 28px;border-radius:var(--rs);font-size:14px;font-weight:700;transition:all .15s;cursor:pointer;text-decoration:none}
+.btn-gumroad:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* ── FOOTER ── */
+.sq-footer{background:var(--ac);color:rgba(255,255,255,.65);text-align:center;padding:18px 24px;font-size:12px;margin-top:40px}
+.sq-footer a{color:rgba(255,255,255,.8);text-decoration:underline}
+/* ── UNIT TABLE ── */
+.unit-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.unit-table th{background:var(--ow);padding:7px 10px;text-align:left;font-weight:600;color:var(--im);font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-family:'DM Mono',monospace;border-bottom:1px solid var(--bd)}
+.unit-table td{padding:6px 10px;border-bottom:1px solid var(--bd);font-family:'DM Mono',monospace;font-size:12px;color:var(--il)}
+.unit-table tr:hover td{background:var(--ap)}
+
+
+</style>
+</head>
+<body>
+
+<nav class="sq-nav">
+  <a href="index.html" class="sq-logo">SciLab <em>QuantumCalc</em>
+    <span class="sq-logo-tag">PRO</span>
+  </a>
+  <div class="sq-nav-links"><a href="index.html" class="">Accueil</a><a href="page-01-equilibrage.html" class="">⚗ Équilibrage</a><a href="page-02-stoichiometrie.html" class="">⚖ Stœchiométrie</a><a href="page-03-enthalpie.html" class="active">🌡 Enthalpie</a><a href="page-04-convertisseur.html" class="">⇄ Convertisseur</a><a href="page-05-xps.html" class="">◎ XPS Pro</a><a href="page-06-xrd.html" class="">◈ XRD Pro</a><a href="page-07-rlc.html" class="">∿ RLC Pro</a><a href="page-08-electrochimie.html" class="">⚡ Électrochimie Pro</a></div>
+  <a href="https://gumroad.com" target="_blank" class="sq-gumroad">★ Acheter Pro — $9.99</a>
+</nav>
+
+<div class="pg-hero">
+  <span class="pg-tag tag-free">✓ Gratuit — Free</span>
+  <h1>Enthalpie &amp; <em>Constante K</em></h1>
+  <p>ΔH standard par la loi de Hess, classification exo/endo, constante d'équilibre K depuis ΔG°.</p>
+</div>
+<div class="pg-wrap">
+  <div class="sq-card">
+    <div class="formula-box">
+      ΔH° = ΣΔHf°(prod) − ΣΔHf°(réac) &nbsp;|&nbsp; K = exp(−ΔG°/RT)
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div>
+        <p style="font-size:12px;font-weight:600;color:var(--im);margin-bottom:8px;font-family:'DM Mono',monospace;text-transform:uppercase">Produits</p>
+        <div id="prod-list"></div>
+        <button class="btn-sec" onclick="addReactant('prod')" style="font-size:12px;padding:6px 12px;margin-top:4px">+ Ajouter produit</button>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;color:var(--im);margin-bottom:8px;font-family:'DM Mono',monospace;text-transform:uppercase">Réactifs</p>
+        <div id="reac-list"></div>
+        <button class="btn-sec" onclick="addReactant('reac')" style="font-size:12px;padding:6px 12px;margin-top:4px">+ Ajouter réactif</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:14px;flex-wrap:wrap">
+      <div class="calc-field">
+        <label>T (K)</label>
+        <input type="number" id="temp-k" value="298" step="1" min="0">
+      </div>
+      <div class="calc-field">
+        <label>ΔG° (kJ/mol)</label>
+        <input type="number" id="delta-g" value="-10" step="0.1">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="calcEnthalpy()" style="margin-top:14px">Calculer ΔH° et K</button>
+    <div class="result-box" id="enthalpy-result">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+        <div><div class="res-label">ΔH°</div><div class="res-val" id="res-dh">—</div><div class="res-sub" id="res-type">—</div></div>
+        <div><div class="res-label">K</div><div class="res-val" id="res-k">—</div><div class="res-sub" id="res-k-interp">—</div></div>
+        <div><div class="res-label">T utilisée</div><div class="res-val" id="res-t">298 K</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="article-section">
+    <h2>Thermodynamique chimique — ΔH et K</h2>
+    <p>L'enthalpie standard de réaction ΔH° quantifie l'énergie échangée avec le milieu extérieur sous pression constante. Elle est calculée par la loi de Hess en utilisant les enthalpies de formation standard des composés.</p>
+    <h3>Loi de Hess</h3>
+    <p>ΔH° est indépendant du chemin réactionnel. On peut combiner des réactions intermédiaires pour obtenir la réaction globale, en additionnant les ΔH° correspondants.</p>
+    <h3>Constante d'équilibre K</h3>
+    <p>K = exp(−ΔG°/RT). Si K ≫ 1, la réaction est thermodynamiquement favorable (produits favorisés). K = 1 signifie un équilibre parfait. K ≪ 1 signifie que les réactifs sont largement favorisés.</p>
+    <div class="formula-box">
+      ΔG° = ΔH° − TΔS°<br>
+      K = exp(−ΔG°/RT) avec R = 8.314 J/(mol·K)<br>
+      Exothermique : ΔH° &lt; 0 (chaleur libérée)<br>
+      Endothermique : ΔH° &gt; 0 (chaleur absorbée)
+    </div>
+  </div>
+</div>
+<script>
+// Ajouter des composés par défaut au chargement
+window.onload=function(){addReactant('prod');addReactant('reac');}
+</script>
+
+
+<footer class="sq-footer">
+  SciLab QuantumCalc — Calculateurs scientifiques gratuits &amp; premium ·
+  <a href="https://gumroad.com" target="_blank">Gumroad</a> ·
+  <a href="https://youtube.com" target="_blank">YouTube</a> ·
+  © 2025 Tous droits réservés
+</footer>
+<script>
+
+var R_GAS=8.314;
+function addReactant(type){
+  var cont=document.getElementById(type+'-list');
+  var idx=cont.children.length;
+  var d=document.createElement('div');
+  d.className='calc-row';
+  d.style.alignItems='flex-end';
+  d.innerHTML='<div class="calc-field"><label>Composé '+( idx+1)+'</label><input type="text" placeholder="ex: H2O(l)" class="comp-name"></div>'+
+    '<div class="calc-field"><label>ΔHf° (kJ/mol)</label><input type="number" step="0.1" class="comp-dhf" placeholder="ex: -285.8"></div>'+
+    '<div class="calc-field" style="max-width:80px"><label>Coeff</label><input type="number" value="1" min="1" class="comp-coef"></div>'+
+    '<button onclick="this.parentNode.remove()" style="padding:8px 10px;background:var(--cl);color:var(--co);border:1px solid #f5c4c4;border-radius:var(--rs);cursor:pointer;margin-bottom:0;font-size:12px">✕</button>';
+  cont.appendChild(d);
+}
+function calcEnthalpy(){
+  var sumProd=0, sumReac=0;
+  document.querySelectorAll('#prod-list .calc-row').forEach(function(row){
+    var dhf=parseFloat(row.querySelector('.comp-dhf').value)||0;
+    var c=parseFloat(row.querySelector('.comp-coef').value)||1;
+    sumProd+=dhf*c;
+  });
+  document.querySelectorAll('#reac-list .calc-row').forEach(function(row){
+    var dhf=parseFloat(row.querySelector('.comp-dhf').value)||0;
+    var c=parseFloat(row.querySelector('.comp-coef').value)||1;
+    sumReac+=dhf*c;
+  });
+  var dH=sumProd-sumReac;
+  var T=parseFloat(document.getElementById('temp-k').value)||298;
+  var dG=parseFloat(document.getElementById('delta-g').value)||0;
+  var K=Math.exp(-dG*1000/(R_GAS*T));
+
+  document.getElementById('res-dh').textContent=(dH>=0?'+':'')+dH.toFixed(2)+' kJ/mol';
+  document.getElementById('res-dh').style.color=dH<0?'var(--gr)':'var(--co)';
+  document.getElementById('res-type').textContent=dH<0?'Exothermique (chaleur libérée)':'Endothermique (chaleur absorbée)';
+  document.getElementById('res-k').textContent=K.toExponential(3);
+  document.getElementById('res-k-interp').textContent=K>1000?'Réaction très favorable (→)':K>1?'Réaction favorable':'Réaction défavorable (←)';
+  document.getElementById('enthalpy-result').style.display='block';
+}
+
+</script>
+</body>
+</html>

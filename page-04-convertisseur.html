@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convertisseur d'unités scientifiques — SciLab QuantumCalc</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --w:#fff;--ow:#f7f6f2;--pa:#fafaf8;
+  --i:#111110;--il:#3a3a38;--im:#78776e;--if:#b8b6ae;
+  --ac:#1a3a5c;--am:#2d5f8a;--al:#ddeaf5;--ap:#f0f6fc;
+  --gr:#1a4a2e;--gl:#d6eed9;
+  --ab:#7a4a00;--al2:#fef3d6;
+  --co:#8a2020;--cl:#fde8e8;
+  --bd:#e8e6df;--bs:#ccc9c0;
+  --ra:10px;--rs:6px;
+  --sh:0 1px 3px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04);
+  --shh:0 4px 12px rgba(0,0,0,.10),0 12px 32px rgba(0,0,0,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--pa);color:var(--i);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+/* ── NAV BAR ── */
+.sq-nav{background:var(--ac);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sq-logo{font-family:'DM Serif Display',serif;font-size:18px;color:#fff;font-style:italic;display:flex;align-items:center;gap:8px}
+.sq-logo-tag{font-family:'DM Mono',monospace;font-size:10px;background:rgba(255,255,255,.15);padding:2px 7px;border-radius:3px;letter-spacing:.06em}
+.sq-nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.sq-nav-links a{color:rgba(255,255,255,.75);font-size:12.5px;padding:5px 10px;border-radius:4px;transition:all .15s}
+.sq-nav-links a:hover{background:rgba(255,255,255,.12);color:#fff}
+.sq-nav-links a.active{background:rgba(255,255,255,.18);color:#fff;font-weight:500}
+.sq-gumroad{background:#fff;color:var(--ac);font-size:12px;font-weight:600;padding:6px 14px;border-radius:var(--rs);font-family:'Outfit',sans-serif;cursor:pointer;border:none;transition:all .15s}
+.sq-gumroad:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+/* ── HERO MINI ── */
+.pg-hero{background:var(--w);border-bottom:1px solid var(--bd);padding:40px 24px 32px;text-align:center}
+.pg-hero .pg-tag{display:inline-block;font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.tag-free{background:var(--gl);color:var(--gr);border:1px solid #a8d8ae}
+.tag-pro{background:var(--al);color:var(--ac);border:1px solid #a8d0f0}
+.pg-hero h1{font-family:'DM Serif Display',serif;font-size:34px;letter-spacing:-.5px;color:var(--i);margin-bottom:8px;line-height:1.15}
+.pg-hero h1 em{font-style:italic;color:var(--ac)}
+.pg-hero p{font-size:14.5px;color:var(--im);max-width:500px;margin:0 auto;font-weight:300;line-height:1.7}
+/* ── CONTAINER ── */
+.pg-wrap{max-width:980px;margin:0 auto;padding:40px 24px}
+/* ── CARD ── */
+.sq-card{background:var(--w);border:1px solid var(--bd);border-radius:var(--ra);padding:24px;box-shadow:var(--sh);margin-bottom:20px}
+.sq-card:hover{box-shadow:var(--shh)}
+/* ── BOUTONS ── */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;padding:10px 22px;border-radius:var(--rs);font-size:13.5px;font-weight:500;border:none;cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s}
+.btn-primary:hover{background:var(--am);transform:translateY(-1px)}
+.btn-sec{display:inline-flex;align-items:center;gap:8px;background:var(--ow);color:var(--il);padding:10px 22px;border-radius:var(--rs);font-size:13.5px;border:1px solid var(--bs);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s}
+.btn-sec:hover{background:var(--w)}
+/* ── CALC INPUT ── */
+.calc-row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px}
+.calc-field{flex:1;min-width:120px}
+.calc-field label{display:block;font-size:11px;color:var(--im);margin-bottom:4px;font-weight:500;font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.05em}
+.calc-field input,.calc-field select{width:100%;padding:8px 11px;font-size:13px;border:1px solid var(--bs);border-radius:var(--rs);background:var(--pa);color:var(--i);font-family:'DM Mono',monospace;outline:none;transition:border-color .15s}
+.calc-field input:focus,.calc-field select:focus{border-color:var(--am);background:var(--w)}
+/* ── RESULT BOX ── */
+.result-box{background:var(--ap);border:1.5px solid var(--am);border-radius:var(--ra);padding:16px 20px;margin-top:12px;display:none}
+.result-box.show{display:block}
+.res-label{font-size:10px;color:var(--am);font-family:'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.res-val{font-size:22px;font-weight:600;color:var(--ac);font-family:'DM Mono',monospace}
+.res-sub{font-size:12px;color:var(--im);margin-top:3px}
+/* ── FORMULA BOX ── */
+.formula-box{background:var(--ow);border-left:3px solid var(--ac);padding:10px 14px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ac);border-radius:0 var(--rs) var(--rs) 0;margin:12px 0;line-height:1.7}
+/* ── QUICK EXAMPLES ── */
+.examples-row{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+.ex-chip{padding:5px 11px;background:var(--ow);border:1px solid var(--bs);border-radius:20px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer;color:var(--il);transition:all .15s}
+.ex-chip:hover{background:var(--ap);border-color:var(--al);color:var(--ac)}
+/* ── ARTICLE ── */
+.article-section{margin-top:40px;padding-top:32px;border-top:1px solid var(--bd)}
+.article-section h2{font-family:'DM Serif Display',serif;font-size:22px;color:var(--i);margin-bottom:10px}
+.article-section h3{font-size:15px;font-weight:600;color:var(--i);margin:16px 0 6px}
+.article-section p{font-size:13.5px;color:var(--il);line-height:1.75;margin-bottom:10px}
+/* ── PRO LOCK ── */
+.pro-lock{background:linear-gradient(135deg,var(--ac),var(--am));border-radius:var(--ra);padding:40px 32px;text-align:center;color:#fff;margin-bottom:28px}
+.lock-icon{font-size:40px;margin-bottom:12px;opacity:.9}
+.pro-lock h2{font-family:'DM Serif Display',serif;font-size:28px;margin-bottom:8px;letter-spacing:-.3px}
+.pro-lock p{font-size:14px;opacity:.8;max-width:420px;margin:0 auto 20px;line-height:1.65}
+.pro-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:20px 0 24px;text-align:left}
+.pf-item{background:rgba(255,255,255,.1);border-radius:var(--rs);padding:10px 14px;font-size:12.5px}
+.pf-item::before{content:'✓ ';opacity:.7}
+.btn-gumroad{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ac);padding:13px 28px;border-radius:var(--rs);font-size:14px;font-weight:700;transition:all .15s;cursor:pointer;text-decoration:none}
+.btn-gumroad:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* ── FOOTER ── */
+.sq-footer{background:var(--ac);color:rgba(255,255,255,.65);text-align:center;padding:18px 24px;font-size:12px;margin-top:40px}
+.sq-footer a{color:rgba(255,255,255,.8);text-decoration:underline}
+/* ── UNIT TABLE ── */
+.unit-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+.unit-table th{background:var(--ow);padding:7px 10px;text-align:left;font-weight:600;color:var(--im);font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-family:'DM Mono',monospace;border-bottom:1px solid var(--bd)}
+.unit-table td{padding:6px 10px;border-bottom:1px solid var(--bd);font-family:'DM Mono',monospace;font-size:12px;color:var(--il)}
+.unit-table tr:hover td{background:var(--ap)}
+
+
+.cat-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.cat-tab{padding:6px 14px;border-radius:20px;font-size:12.5px;border:1px solid var(--bs);background:var(--ow);color:var(--im);cursor:pointer;font-family:'Outfit',sans-serif;transition:all .15s}
+.cat-tab.active,.cat-tab:hover{background:var(--ap);border-color:var(--al);color:var(--ac);font-weight:500}
+.conv-panel{display:none}.conv-panel.active{display:block}
+.swap-btn{background:var(--ow);border:1px solid var(--bs);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--ac);transition:all .15s;margin:0 6px}
+.swap-btn:hover{background:var(--ap);transform:rotate(180deg)}
+
+</style>
+</head>
+<body>
+
+<nav class="sq-nav">
+  <a href="index.html" class="sq-logo">SciLab <em>QuantumCalc</em>
+    <span class="sq-logo-tag">PRO</span>
+  </a>
+  <div class="sq-nav-links"><a href="index.html" class="">Accueil</a><a href="page-01-equilibrage.html" class="">⚗ Équilibrage</a><a href="page-02-stoichiometrie.html" class="">⚖ Stœchiométrie</a><a href="page-03-enthalpie.html" class="">🌡 Enthalpie</a><a href="page-04-convertisseur.html" class="active">⇄ Convertisseur</a><a href="page-05-xps.html" class="">◎ XPS Pro</a><a href="page-06-xrd.html" class="">◈ XRD Pro</a><a href="page-07-rlc.html" class="">∿ RLC Pro</a><a href="page-08-electrochimie.html" class="">⚡ Électrochimie Pro</a></div>
+  <a href="https://gumroad.com" target="_blank" class="sq-gumroad">★ Acheter Pro — $9.99</a>
+</nav>
+
+<div class="pg-hero">
+  <span class="pg-tag tag-free">✓ Gratuit — Free</span>
+  <h1>Convertisseur d'<em>unités</em></h1>
+  <p>Énergie, pression, température, masse, concentration, longueurs cristallographiques — avec tableau de référence complet.</p>
+</div>
+<div class="pg-wrap">
+  <div class="sq-card">
+    <div class="cat-tabs">
+      <button class="cat-tab active" data-cat="energie" onclick="showCat('energie')">⚡ Énergie</button>
+      <button class="cat-tab" data-cat="pression" onclick="showCat('pression')">⬛ Pression</button>
+      <button class="cat-tab" data-cat="temperature" onclick="showCat('temperature')">🌡 Température</button>
+      <button class="cat-tab" data-cat="masse" onclick="showCat('masse')">⚖ Masse</button>
+      <button class="cat-tab" data-cat="concentration" onclick="showCat('concentration')">◉ Concentration</button>
+      <button class="cat-tab" data-cat="longueur" onclick="showCat('longueur')">↔ Longueur</button>
+    </div>
+    <div id="panels-cont"></div>
+  </div>
+</div>
+
+
+<footer class="sq-footer">
+  SciLab QuantumCalc — Calculateurs scientifiques gratuits &amp; premium ·
+  <a href="https://gumroad.com" target="_blank">Gumroad</a> ·
+  <a href="https://youtube.com" target="_blank">YouTube</a> ·
+  © 2025 Tous droits réservés
+</footer>
+<script>
+
+var UNITS = {
+  energie:{
+    label:'Énergie',
+    units:['J','kJ','eV','cal','kcal','cm-1','nm','Ha'],
+    conv:[1, 1e3, 1.60218e-19, 4.184, 4184, 1.986e-23, null, 4.3597e-18],
+    ref:'1 eV = 8065.5 cm-1 = 96.485 kJ/mol = 1239.8 nm'
+  },
+  pression:{
+    label:'Pression',
+    units:['Pa','kPa','MPa','atm','bar','mbar','mmHg','psi','torr'],
+    conv:[1,1e3,1e6,101325,1e5,100,133.322,6894.76,133.322],
+    ref:'1 atm = 101325 Pa = 760 mmHg = 14.696 psi'
+  },
+  temperature:{
+    label:'Température',
+    units:['K','°C','°F'],
+    conv:null,
+    ref:'T(K) = T(°C) + 273.15 | T(°F) = T(°C) × 9/5 + 32'
+  },
+  masse:{
+    label:'Masse',
+    units:['g','kg','mg','µg','u','Da'],
+    conv:[1,1e3,1e-3,1e-6,1.6605e-24,1.6605e-24],
+    ref:'1 u = 1 Da = 1.66054×10-27 kg'
+  },
+  concentration:{
+    label:'Concentration',
+    units:['mol/L','mmol/L','µmol/L','mol/m3','mg/L','g/L'],
+    conv:[1,1e-3,1e-6,1e-3,null,null],
+    ref:'1 mol/L = 1 M = 1000 mmol/L'
+  },
+  longueur:{
+    label:'Longueur / Cristallo',
+    units:['m','cm','mm','µm','nm','Å','pm'],
+    conv:[1,1e-2,1e-3,1e-6,1e-9,1e-10,1e-12],
+    ref:'1 Å = 0.1 nm = 100 pm (standard cristallographie)'
+  }
+};
+
+function convTemp(val,from,to){
+  var k;
+  if(from==='K') k=val;
+  else if(from==='°C') k=val+273.15;
+  else k=(val-32)*5/9+273.15;
+  if(to==='K') return k;
+  if(to==='°C') return k-273.15;
+  return (k-273.15)*9/5+32;
+}
+
+function buildPanel(catKey){
+  var cat=UNITS[catKey];
+  var html='<div class="formula-box" style="margin-bottom:12px">'+cat.ref+'</div>';
+  html+='<div style="display:flex;align-items:flex-end;gap:4px;flex-wrap:wrap;margin-bottom:16px">';
+  html+='<div class="calc-field"><label>Valeur</label><input type="number" id="val-'+catKey+'" value="1" step="any" oninput="doConv(''+catKey+'')"></div>';
+  html+='<div class="calc-field"><label>De</label><select id="from-'+catKey+'" onchange="doConv(''+catKey+'')">';
+  cat.units.forEach(function(u){html+='<option>'+u+'</option>';});
+  html+='</select></div>';
+  html+='<button class="swap-btn" onclick="swapUnits(''+catKey+'')" title="Inverser">⇄</button>';
+  html+='<div class="calc-field"><label>Vers</label><select id="to-'+catKey+'" onchange="doConv(''+catKey+'')">';
+  cat.units.forEach(function(u,i){html+='<option'+(i===1?' selected':'')+'>'+u+'</option>';});
+  html+='</select></div>';
+  html+='<div class="result-box show" style="flex:1;min-width:120px"><div class="res-label">Résultat</div><div class="res-val" id="res-'+catKey+'">—</div></div>';
+  html+='</div>';
+  // Table
+  html+='<div style="overflow-x:auto"><table class="unit-table"><thead><tr><th>Unité</th><th>Valeur</th></tr></thead><tbody id="tbl-'+catKey+'"></tbody></table></div>';
+  return html;
+}
+
+function doConv(catKey){
+  var cat=UNITS[catKey];
+  var val=parseFloat(document.getElementById('val-'+catKey).value)||0;
+  var from=document.getElementById('from-'+catKey).value;
+  var to=document.getElementById('to-'+catKey).value;
+  var fromIdx=cat.units.indexOf(from);
+  var toIdx=cat.units.indexOf(to);
+  var result;
+  if(catKey==='temperature'){
+    result=convTemp(val,from,to);
+  } else {
+    var inSI=val*cat.conv[fromIdx];
+    result=inSI/cat.conv[toIdx];
+  }
+  document.getElementById('res-'+catKey).textContent=result.toPrecision(6)+' '+to;
+  // Fill table
+  var rows='';
+  cat.units.forEach(function(u,i){
+    var v;
+    if(catKey==='temperature') v=convTemp(val,from,u).toPrecision(5);
+    else v=(val*cat.conv[fromIdx]/cat.conv[i]).toPrecision(5);
+    rows+='<tr'+(u===to?' style="background:var(--ap)"':'')+'><td>'+u+'</td><td>'+v+'</td></tr>';
+  });
+  document.getElementById('tbl-'+catKey).innerHTML=rows;
+}
+
+function swapUnits(catKey){
+  var f=document.getElementById('from-'+catKey);
+  var t=document.getElementById('to-'+catKey);
+  var tmp=f.value; f.value=t.value; t.value=tmp;
+  doConv(catKey);
+}
+
+function showCat(key){
+  document.querySelectorAll('.cat-tab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.conv-panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelector('[data-cat="'+key+'"]').classList.add('active');
+  document.getElementById('panel-'+key).classList.add('active');
+  doConv(key);
+}
+
+window.addEventListener('DOMContentLoaded',function(){
+  var cont=document.getElementById('panels-cont');
+  Object.keys(UNITS).forEach(function(k){
+    var d=document.createElement('div');
+    d.className='conv-panel'; d.id='panel-'+k;
+    d.innerHTML=buildPanel(k);
+    cont.appendChild(d);
+  });
+  showCat('energie');
+});
+
+</script>
+</body>
+</html>
