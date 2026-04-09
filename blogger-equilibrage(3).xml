@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection'
+  xmlns='http://www.w3.org/1999/xhtml'
+  xmlns:b='http://www.google.com/2005/gbl'
+  xmlns:data='http://www.google.com/2005/gbl'
+  xmlns:expr='http://www.google.com/2005/gbl'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:blog.pageTitle/></title>
+  <link href='https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&amp;family=DM+Mono:wght@400;500&amp;family=Outfit:wght@300;400;500;600&amp;display=swap' rel='stylesheet'/>
+  <b:skin><![CDATA[
+
+:root {
+  --white: #ffffff;
+  --off-white: #f7f6f2;
+  --paper: #fafaf8;
+  --ink: #111110;
+  --ink-light: #3a3a38;
+  --ink-muted: #78776e;
+  --ink-faint: #b8b6ae;
+  --accent: #1a3a5c;
+  --accent-mid: #2d5f8a;
+  --accent-light: #ddeaf5;
+  --accent-pale: #f0f6fc;
+  --green: #1a4a2e;
+  --green-light: #d6eed9;
+  --amber: #7a4a00;
+  --amber-light: #fef3d6;
+  --coral: #8a2020;
+  --coral-light: #fde8e8;
+  --border: #e8e6df;
+  --border-strong: #ccc9c0;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,0.1), 0 12px 32px rgba(0,0,0,0.06);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Outfit', sans-serif; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+
+/* NAVBAR */
+.sq-nav { background: var(--white); border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.sq-nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 0; height: 58px; }
+.sq-logo { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--accent); margin-right: 32px; white-space: nowrap; flex-shrink: 0; }
+.sq-logo span { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--ink-muted); margin-left: 6px; border: 1px solid var(--border); padding: 2px 6px; border-radius: 3px; }
+.sq-nav-links { display: flex; align-items: center; gap: 2px; overflow-x: auto; flex: 1; scrollbar-width: none; }
+.sq-nav-links::-webkit-scrollbar { display: none; }
+.sq-nl { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; font-size: 13.5px; color: var(--ink-muted); border-radius: 6px; white-space: nowrap; transition: all 0.15s; border: 1px solid transparent; }
+.sq-nl:hover { color: var(--ink); background: var(--off-white); }
+.sq-nl.active { color: var(--accent); background: var(--accent-pale); border-color: var(--accent-light); font-weight: 500; }
+.sq-nl .badge { font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 3px; letter-spacing: 0.05em; text-transform: uppercase; font-family: 'DM Mono', monospace; }
+.badge-free { background: var(--green-light); color: var(--green); }
+.badge-pro { background: var(--accent-light); color: var(--accent); }
+.sq-nav-right { margin-left: auto; flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+.sq-lang { display: flex; background: var(--off-white); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.sq-lang button { padding: 5px 10px; font-size: 12px; font-weight: 500; cursor: pointer; border: none; background: none; font-family: 'Outfit',sans-serif; color: var(--ink-muted); }
+.sq-lang button.active { background: var(--white); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+
+/* PAGE HERO */
+.page-hero { background: var(--white); border-bottom: 1px solid var(--border); padding: 48px 24px 40px; text-align: center; }
+.page-hero-label { display: inline-block; font-family: 'DM Mono',monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-mid); background: var(--accent-pale); padding: 4px 12px; border-radius: 20px; border: 1px solid var(--accent-light); margin-bottom: 16px; }
+.page-hero h1 { font-family: 'DM Serif Display',serif; font-size: 38px; color: var(--ink); letter-spacing: -0.5px; margin-bottom: 10px; }
+.page-hero p { font-size: 15px; color: var(--ink-muted); max-width: 560px; margin: 0 auto; }
+
+/* CONTENT LAYOUT */
+.page-wrap { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.one-col { max-width: 720px; margin: 0 auto; }
+
+/* CARD / PANEL */
+.panel { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
+.panel-title { font-family: 'DM Serif Display',serif; font-size: 20px; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.panel-sub { font-size: 13px; color: var(--ink-muted); margin-bottom: 20px; }
+
+/* FORM */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-light); margin-bottom: 6px; }
+.field input, .field select, .field textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border-strong); border-radius: 7px; font-size: 14px; font-family: 'Outfit',sans-serif; background: var(--white); color: var(--ink); outline: none; transition: border-color 0.15s; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent-mid); }
+.field textarea { resize: vertical; min-height: 70px; }
+.hint { font-size: 11.5px; color: var(--ink-faint); margin-top: 4px; font-family: 'DM Mono',monospace; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 22px; border-radius: 7px; font-size: 14px; font-weight: 500; font-family: 'Outfit',sans-serif; cursor: pointer; transition: all 0.15s; border: none; }
+.btn-primary { background: var(--accent); color: white; }
+.btn-primary:hover { background: var(--accent-mid); transform: translateY(-1px); }
+.btn-secondary { background: var(--off-white); color: var(--ink-light); border: 1px solid var(--border-strong); }
+.btn-secondary:hover { background: var(--accent-pale); color: var(--accent); }
+.btn-sm { padding: 6px 14px; font-size: 12.5px; }
+.btn-block { width: 100%; justify-content: center; }
+
+/* RESULT BOX */
+.result-box { background: var(--accent-pale); border: 1.5px solid var(--accent-light); border-radius: 8px; padding: 18px 20px; margin-top: 16px; font-family: 'DM Mono',monospace; }
+.result-eq { font-size: 17px; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; word-break: break-all; }
+.result-meta { font-size: 12px; color: var(--accent-mid); margin-top: 6px; }
+.result-error { background: var(--coral-light); border-color: #f5c6c6; }
+.result-error .result-eq { color: var(--coral); }
+.result-ok { background: var(--green-light); border-color: #b3ddb8; }
+.result-ok .result-eq { color: var(--green); }
+
+/* TABLE */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.data-table th { background: var(--off-white); color: var(--ink-light); font-weight: 600; padding: 10px 14px; text-align: left; border-bottom: 2px solid var(--border-strong); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; font-family: 'DM Mono',monospace; }
+.data-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); color: var(--ink-light); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--off-white); }
+.highlight td { font-weight: 600; color: var(--accent) !important; background: var(--accent-pale) !important; }
+
+/* EXAMPLES ROW */
+.examples-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.ex-chip { display: inline-block; font-family: 'DM Mono',monospace; font-size: 11.5px; padding: 4px 10px; background: var(--off-white); border: 1px solid var(--border-strong); border-radius: 5px; color: var(--ink-light); cursor: pointer; transition: all 0.12s; }
+.ex-chip:hover { background: var(--accent-pale); border-color: var(--accent-light); color: var(--accent); }
+
+/* ARTICLE */
+.article { font-size: 14.5px; line-height: 1.8; color: var(--ink-light); }
+.article h2 { font-family: 'DM Serif Display',serif; font-size: 22px; color: var(--ink); margin: 28px 0 10px; }
+.article h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; }
+.article p { margin-bottom: 14px; }
+.article ul, .article ol { padding-left: 20px; margin-bottom: 14px; }
+.article li { margin-bottom: 6px; }
+.article .formula { font-family: 'DM Mono',monospace; background: var(--off-white); border: 1px solid var(--border); padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 14px; color: var(--accent); }
+.article .note { background: var(--accent-pale); border-left: 3px solid var(--accent-mid); padding: 12px 16px; border-radius: 0 6px 6px 0; margin: 16px 0; font-size: 13.5px; }
+
+/* SECTION DIVIDER */
+.section-divider { display: flex; align-items: center; gap: 14px; margin: 32px 0 24px; }
+.section-divider span { font-family: 'DM Serif Display',serif; font-size: 19px; color: var(--ink); white-space: nowrap; }
+.section-divider::before, .section-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+/* STEP BADGE */
+.step { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; background: var(--accent); color: white; border-radius: 50%; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+/* FOOTER */
+.sq-footer { background: var(--ink); color: rgba(255,255,255,0.55); padding: 36px 24px 24px; margin-top: 48px; text-align: center; font-size: 13px; }
+.sq-footer a { color: rgba(255,255,255,0.7); }
+
+/* CONVERTER */
+.conv-row { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: end; gap: 10px; margin-bottom: 16px; }
+.swap-btn { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--off-white); border: 1.5px solid var(--border-strong); border-radius: 7px; font-size: 18px; cursor: pointer; transition: all 0.15s; margin-bottom: 0; }
+.swap-btn:hover { background: var(--accent-pale); border-color: var(--accent-light); color: var(--accent); }
+.cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.cat-tab { padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1.5px solid var(--border); background: var(--white); color: var(--ink-muted); transition: all 0.15s; font-family: 'Outfit',sans-serif; }
+.cat-tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+.ref-section { margin-top: 32px; }
+.ref-title { font-family: 'DM Mono',monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; }
+
+/* REACTION TABLE */
+.rxn-table-wrap { overflow-x: auto; }
+.rxn-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rxn-table th { padding: 8px 12px; background: var(--accent); color: white; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; font-family: 'DM Mono',monospace; text-align: center; }
+.rxn-table td { padding: 8px 12px; border-bottom: 1px solid var(--border); text-align: center; font-family: 'DM Mono',monospace; }
+.rxn-table .td-label { text-align: left; font-family: 'Outfit',sans-serif; font-weight: 500; color: var(--ink-light); }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .two-col { grid-template-columns: 1fr; }
+  .conv-row { grid-template-columns: 1fr; }
+  .swap-btn { width: 100%; height: 36px; }
+  .page-hero h1 { font-size: 28px; }
+  .sq-logo { font-size: 16px; }
+}
+
+/* Blogger resets */
+#main-wrapper,#outer-wrapper,#content-wrapper{width:100%!important;padding:0!important;margin:0!important;}
+body{padding:0!important;margin:0!important;}
+#navbar-iframe{display:none!important;height:0!important;}
+.blog-pager,.post-footer,.post-labels,.comment-container{display:none!important;}
+
+  ]]></b:skin>
+</head>
+<body>
+<div class='sq-nav'>
+  <div class='sq-nav-inner'>
+    <a href='/' class='sq-logo'>SciLab QuantumCalc <span>v2.0</span></a>
+    <div class='sq-nav-links'>
+      <a href='/' class='sq-nl '>&#8962; <span class='fr'>Accueil</span><span class='en' style='display:none'>Home</span></a>
+      <a href='/p/equilibrage.html' class='sq-nl active'>&#9879; <span class='fr'>&#201;quilibrage</span><span class='en' style='display:none'>Balancing</span><span class='badge badge-free'>free</span></a>
+      <a href='/p/convertisseur.html' class='sq-nl '>&#8644; <span class='fr'>Convertisseur</span><span class='en' style='display:none'>Converter</span><span class='badge badge-free'>free</span></a>
+      <a href='https://YOUR-USERNAME.github.io/scilab/page-03-enthalpie.html' target='_blank' class='sq-nl '>&#127777; <span class='fr'>Enthalpie</span><span class='en' style='display:none'>Enthalpy</span><span class='badge badge-free'>free</span></a>
+      <a href='https://YOUR-USERNAME.github.io/scilab/page-05-xps.html' target='_blank' class='sq-nl '>&#9711; <span class='fr'>XPS</span><span class='en' style='display:none'>XPS</span><span class='badge badge-pro'>pro</span></a>
+      <a href='https://YOUR-USERNAME.github.io/scilab/page-06-xrd.html' target='_blank' class='sq-nl '>&#9672; <span class='fr'>XRD</span><span class='en' style='display:none'>XRD</span><span class='badge badge-pro'>pro</span></a>
+      <a href='https://YOUR-USERNAME.github.io/scilab/page-07-rlc.html' target='_blank' class='sq-nl '>&#8767; <span class='fr'>RLC</span><span class='en' style='display:none'>RLC</span><span class='badge badge-pro'>pro</span></a>
+      <a href='https://YOUR-USERNAME.github.io/scilab/page-08-electrochimie.html' target='_blank' class='sq-nl '>&#9889; <span class='fr'>&#201;lectro.</span><span class='en' style='display:none'>Electro.</span><span class='badge badge-pro'>pro</span></a>
+      
+    </div>
+    <div class='sq-nav-right'>
+      <div class='sq-lang'>
+        <button class='active' onclick='setLang("fr",this)'>FR</button>
+        <button onclick='setLang("en",this)'>EN</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div style='background:var(--white);border-bottom:1px solid var(--border);padding:44px 24px 36px;text-align:center'>
+  <div style='display:inline-block;font-family:DM Mono,monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-mid);background:var(--accent-pale);padding:4px 12px;border-radius:20px;border:1px solid var(--accent-light);margin-bottom:16px' class='fr'>Outil gratuit &#8212; Chimie</div>
+  <div class='en' style='display:inline-block;font-family:DM Mono,monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-mid);background:var(--accent-pale);padding:4px 12px;border-radius:20px;border:1px solid var(--accent-light);margin-bottom:16px;display:none'>Free tool &#8212; Chemistry</div>
+  <h1 style='font-family:DM Serif Display,serif;font-size:36px;color:var(--ink);letter-spacing:-0.5px;margin-bottom:10px' class='fr'>&#9879; &#201;quilibrage &amp; St&#339;chiom&#233;trie</h1>
+  <h1 class='en' style='font-family:DM Serif Display,serif;font-size:36px;color:var(--ink);letter-spacing:-0.5px;margin-bottom:10px;display:none'>&#9879; Balancing &amp; Stoichiometry</h1>
+  <p style='font-size:14px;color:var(--ink-muted);max-width:560px;margin:0 auto' class='fr'>Balance automatiquement, calcule &#916;H, &#916;G, mol et masses des deux c&#244;t&#233;s de la r&#233;action.</p>
+  <p class='en' style='font-size:14px;color:var(--ink-muted);max-width:560px;margin:0 auto;display:none'>Auto-balance, compute &#916;H, &#916;G, moles and masses on both reaction sides.</p>
+</div>
+
+<div style='max-width:1000px;margin:0 auto;padding:36px 24px'>
+
+  <div style='background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px'>
+    <div style='font-family:DM Serif Display,serif;font-size:19px;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:10px'>
+      <span style='display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--accent);color:white;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0'>1</span>
+      <span class='fr'>Entrer l&#8217;&#233;quation chimique</span>
+      <span class='en' style='display:none'>Enter the chemical equation</span>
+    </div>
+    <p style='font-size:13px;color:var(--ink-muted);margin-bottom:16px' class='fr'>Format : r&#233;actifs + produits s&#233;par&#233;s par = ou &#8594;. Ex : H2 + O2 = H2O</p>
+    <p class='en' style='font-size:13px;color:var(--ink-muted);margin-bottom:16px;display:none'>Format: reactants + products separated by = or &#8594;. Ex: H2 + O2 = H2O</p>
+
+    <div style='margin-bottom:14px'>
+      <label style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px' class='fr'>&#201;quation (non &#233;quilibr&#233;e)</label>
+      <label class='en' style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px;display:none'>Equation (unbalanced)</label>
+      <input type='text' id='eq-input' placeholder='Ex: CH4 + O2 = CO2 + H2O' style='width:100%;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:7px;font-size:15px;font-family:DM Mono,monospace;background:var(--white);color:var(--ink);outline:none'/>
+      <div style='font-size:11px;color:var(--ink-faint);margin-top:4px;font-family:DM Mono,monospace'>Utilisez les chiffres normaux : H2O, CO2, Fe2O3 &#8230;</div>
+    </div>
+
+    <div style='margin-bottom:16px'>
+      <div style='font-size:12px;color:var(--ink-muted);margin-bottom:7px;font-weight:500' class='fr'>Exemples rapides :</div>
+      <div style='display:flex;gap:7px;flex-wrap:wrap'>
+        <span onclick='setEx("CH4 + O2 = CO2 + H2O")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>CH&#8324;+O&#8322;</span>
+        <span onclick='setEx("Fe + O2 = Fe2O3")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>Fe+O&#8322;</span>
+        <span onclick='setEx("Al + HCl = AlCl3 + H2")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>Al+HCl</span>
+        <span onclick='setEx("C3H8 + O2 = CO2 + H2O")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>C&#8323;H&#8328;+O&#8322;</span>
+        <span onclick='setEx("N2 + H2 = NH3")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>N&#8322;+H&#8322;</span>
+        <span onclick='setEx("Na + H2O = NaOH + H2")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>Na+H&#8322;O</span>
+        <span onclick='setEx("KMnO4 + HCl = KCl + MnCl2 + H2O + Cl2")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>KMnO&#8324;+HCl</span>
+        <span onclick='setEx("CaCO3 = CaO + CO2")' style='font-family:DM Mono,monospace;font-size:11.5px;padding:4px 10px;background:var(--off-white);border:1px solid var(--border-strong);border-radius:5px;color:var(--ink-light);cursor:pointer'>CaCO&#8323; d&#233;comp.</span>
+      </div>
+    </div>
+
+    <div style='display:flex;gap:10px;flex-wrap:wrap'>
+      <button onclick='balanceEquation()' style='display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:7px;font-size:14px;font-weight:500;font-family:Outfit,sans-serif;cursor:pointer;background:var(--accent);color:white;border:none'>
+        <span class='fr'>&#9965; &#201;quilibrer</span><span class='en' style='display:none'>&#9965; Balance</span>
+      </button>
+      <button onclick='clearAll()' style='display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:7px;font-size:14px;font-weight:500;font-family:Outfit,sans-serif;cursor:pointer;background:var(--off-white);color:var(--ink-light);border:1px solid var(--border-strong)'>
+        <span class='fr'>Effacer</span><span class='en' style='display:none'>Clear</span>
+      </button>
+    </div>
+    <div id='balance-result' style='display:none;margin-top:16px'></div>
+  </div>
+
+  <div id='stoich-panel' style='display:none;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px'>
+    <div style='font-family:DM Serif Display,serif;font-size:19px;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:10px'>
+      <span style='display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--accent);color:white;border-radius:50%;font-size:12px;font-weight:700'>2</span>
+      <span class='fr'>Calcul st&#339;chiom&#233;trique</span><span class='en' style='display:none'>Stoichiometric calculation</span>
+    </div>
+    <p style='font-size:13px;color:var(--ink-muted);margin-bottom:16px' class='fr'>Entrez la quantit&#233; du r&#233;actif limitant pour calculer les mol et masses de tous les compos&#233;s.</p>
+    <p class='en' style='font-size:13px;color:var(--ink-muted);margin-bottom:16px;display:none'>Enter the limiting reagent quantity to compute moles and masses of all compounds.</p>
+    <div style='display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end;margin-bottom:16px'>
+      <div><label style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px' class='fr'>R&#233;actif de r&#233;f&#233;rence</label><label class='en' style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px;display:none'>Reference reactant</label><select id='ref-compound' style='width:100%;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:7px;font-size:14px;font-family:Outfit,sans-serif;background:var(--white);color:var(--ink);outline:none'></select></div>
+      <div><label style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px' class='fr'>Quantit&#233;</label><label class='en' style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px;display:none'>Amount</label><input type='number' id='ref-amount' placeholder='1.00' value='1' min='0' step='any' style='width:100%;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:7px;font-size:14px;font-family:Outfit,sans-serif;background:var(--white);color:var(--ink);outline:none'/></div>
+      <div><label style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px'>Unit&#233;</label><select id='ref-unit' style='width:100%;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:7px;font-size:14px;font-family:Outfit,sans-serif;background:var(--white);color:var(--ink);outline:none'><option value='mol'>mol</option><option value='g'>g (grammes)</option><option value='mmol'>mmol</option></select></div>
+    </div>
+    <button onclick='calcStoich()' style='display:inline-flex;align-items:center;gap:7px;padding:10px 22px;border-radius:7px;font-size:14px;font-weight:500;font-family:Outfit,sans-serif;cursor:pointer;background:var(--accent);color:white;border:none'><span class='fr'>Calculer</span><span class='en' style='display:none'>Calculate</span></button>
+    <div id='stoich-result' style='display:none;margin-top:18px'></div>
+  </div>
+
+  <div id='thermo-panel' style='display:none;background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:20px'>
+    <div style='font-family:DM Serif Display,serif;font-size:19px;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:10px'>
+      <span style='display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:var(--accent);color:white;border-radius:50%;font-size:12px;font-weight:700'>3</span>
+      <span class='fr'>Thermodynamique</span><span class='en' style='display:none'>Thermodynamics</span>
+    </div>
+    <p style='font-size:13px;color:var(--ink-muted);margin-bottom:16px' class='fr'>Entrez les &#916;H&#176;f et &#916;G&#176;f (kJ/mol) pour calculer &#916;H&#176;rxn, &#916;G&#176;rxn et K.</p>
+    <p class='en' style='font-size:13px;color:var(--ink-muted);margin-bottom:16px;display:none'>Enter &#916;H&#176;f and &#916;G&#176;f (kJ/mol) to compute &#916;H&#176;rxn, &#916;G&#176;rxn and K.</p>
+    <div id='thermo-inputs'></div>
+    <div style='margin-top:12px;margin-bottom:16px'>
+      <label style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px' class='fr'>Temp&#233;rature (K)</label>
+      <label class='en' style='display:block;font-size:13px;font-weight:500;color:var(--ink-light);margin-bottom:6px;display:none'>Temperature (K)</label>
+      <input type='number' id='thermo-temp' value='298.15' min='1' step='any' style='max-width:160px;padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:7px;font-size:14px;font-family:Outfit,sans-serif;background:var(--white);color:var(--ink);outline:none'/>
+    </div>
+    <button onclick='calcThermo()' style='display:inline-flex;align-items:center;padding:10px 22px;border-radius:7px;font-size:14px;font-weight:500;font-family:Outfit,sans-serif;cursor:pointer;background:var(--accent);color:white;border:none'><span class='fr'>Calculer &#916;H, &#916;G, K</span><span class='en' style='display:none'>Calculate &#916;H, &#916;G, K</span></button>
+    <div id='thermo-result' style='display:none;margin-top:16px'></div>
+  </div>
+
+  <div style='background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:28px'>
+    <div style='font-family:DM Serif Display,serif;font-size:19px;color:var(--ink);margin-bottom:16px'>&#128218; <span class='fr'>Guide &#8212; &#201;quilibrage &amp; St&#339;chiom&#233;trie</span><span class='en' style='display:none'>Guide &#8212; Balancing &amp; Stoichiometry</span></div>
+    <h2 style='font-family:DM Serif Display,serif;font-size:20px;color:var(--ink);margin:20px 0 8px' class='fr'>Pourquoi &#233;quilibrer une &#233;quation ?</h2>
+    <h2 class='en' style='font-family:DM Serif Display,serif;font-size:20px;color:var(--ink);margin:20px 0 8px;display:none'>Why balance an equation?</h2>
+    <p style='font-size:14px;line-height:1.8;color:var(--ink-light);margin-bottom:12px' class='fr'>La conservation de la mati&#232;re (loi de Lavoisier) impose que le nombre d&#8217;atomes de chaque &#233;l&#233;ment soit identique des deux c&#244;t&#233;s. L&#8217;&#233;quilibrage trouve les coefficients st&#339;chiom&#233;triques entiers minimaux.</p>
+    <p class='en' style='font-size:14px;line-height:1.8;color:var(--ink-light);margin-bottom:12px;display:none'>Conservation of matter requires identical atom counts on both sides. Balancing finds the minimal integer stoichiometric coefficients.</p>
+    <div style='font-family:DM Mono,monospace;background:var(--off-white);border:1px solid var(--border);padding:12px 16px;border-radius:6px;margin:12px 0;font-size:14px;color:var(--accent)'>CH&#8324; + 2O&#8322; &#8594; CO&#8322; + 2H&#8322;O</div>
+    <div style='font-family:DM Mono,monospace;background:var(--off-white);border:1px solid var(--border);padding:12px 16px;border-radius:6px;margin:12px 0;font-size:14px;color:var(--accent)'>&#916;H&#176;rxn = &#931;&#916;H&#176;f(produits) &#8722; &#931;&#916;H&#176;f(r&#233;actifs)</div>
+    <div style='font-family:DM Mono,monospace;background:var(--off-white);border:1px solid var(--border);padding:12px 16px;border-radius:6px;margin:12px 0;font-size:14px;color:var(--accent)'>K = exp(&#8722;&#916;G&#176; / RT) &#160; R = 8.314 J&#183;mol&#8315;&#185;&#183;K&#8315;&#185;</div>
+  </div>
+
+</div>
+<div class='sq-footer'>
+  <p style='font-size:11px;letter-spacing:0.08em;text-transform:uppercase;font-family:DM Mono,monospace;margin-bottom:8px;color:rgba(255,255,255,0.35)'>SciLab QuantumCalc</p>
+  <p><a href='/'>Accueil</a> &#183; <a href='/p/equilibrage.html'>&#201;quilibrage</a> &#183; <a href='/p/convertisseur.html'>Convertisseur</a></p>
+  <p style='margin-top:6px'>Pro sur <a href='https://github.com' target='_blank'>GitHub Pages</a> &#183; <a href='https://gumroad.com' target='_blank'>Gumroad</a></p>
+  <p style='margin-top:14px;font-size:11px;color:rgba(255,255,255,0.3)'>&#169; 2025 SciLab QuantumCalc</p>
+</div>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+    <b:widget-settings>
+      <b:widget-setting name='showShareButtons'>false</b:widget-setting>
+      <b:widget-setting name='showCommentLink'>false</b:widget-setting>
+      <b:widget-setting name='showAuthor'>false</b:widget-setting>
+      <b:widget-setting name='showTimestamp'>false</b:widget-setting>
+      <b:widget-setting name='showImageLink'>false</b:widget-setting>
+      <b:widget-setting name='showLocation'>false</b:widget-setting>
+      <b:widget-setting name='showInlineAds'>false</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main' var='top'>
+      <b:include data='top' name='status-message'/>
+      <b:loop values='data:posts' var='post'><b:include data='post' name='post'/></b:loop>
+      <b:include name='navigation'/>
+    </b:includable>
+    <b:includable id='post' var='post'><div style='display:none'><data:post.body/></div></b:includable>
+    <b:includable id='status-message' var='top'>
+      <b:if cond='data:navMessage'><div style='display:none'><data:navMessage/></div></b:if>
+    </b:includable>
+    <b:includable id='navigation' var='top'><div style='display:none'/></b:includable>
+  </b:widget>
+</b:section>
+<script type='text/javascript'>
+//<![CDATA[
+
+var currentLang = 'fr';
+function setLang(lang, btn) {
+  currentLang = lang;
+  var btns = document.querySelectorAll('.sq-lang button');
+  for(var i=0;i<btns.length;i++) btns[i].classList.remove('active');
+  btn.classList.add('active');
+  var frs = document.querySelectorAll('.fr');
+  for(var i=0;i<frs.length;i++) frs[i].style.display = lang==='fr' ? '' : 'none';
+  var ens = document.querySelectorAll('.en');
+  for(var i=0;i<ens.length;i++) ens[i].style.display = lang==='en' ? '' : 'none';
+}
+
+var MM = {H:1.008,He:4.003,Li:6.941,Be:9.012,B:10.811,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.180,Na:22.990,Mg:24.305,Al:26.982,Si:28.086,P:30.974,S:32.065,Cl:35.453,Ar:39.948,K:39.098,Ca:40.078,Sc:44.956,Ti:47.867,V:50.942,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Ga:69.723,Ge:72.63,As:74.922,Se:78.96,Br:79.904,Rb:85.468,Sr:87.62,Y:88.906,Zr:91.224,Mo:95.96,Ag:107.868,Cd:112.411,Sn:118.71,Sb:121.76,I:126.904,Cs:132.905,Ba:137.327,Hf:178.49,W:183.84,Pt:195.084,Au:196.967,Hg:200.59,Pb:207.2};
+function parseFormula(f){f=f.trim();var atoms={};function parse(str,mult){var i=0;while(i<str.length){if(str[i]==='('){var depth=1,j=i+1;while(j<str.length&&depth>0){if(str[j]==='(')depth++;else if(str[j]===')')depth--;j++;}var inner=str.slice(i+1,j-1),numStr='';while(j<str.length&&/\d/.test(str[j])){numStr+=str[j];j++;}parse(inner,mult*(numStr?parseInt(numStr):1));i=j;}else if(/[A-Z]/.test(str[i])){var sym=str[i],k=i+1;while(k<str.length&&/[a-z]/.test(str[k])){sym+=str[k];k++;}var ns='';while(k<str.length&&/\d/.test(str[k])){ns+=str[k];k++;}atoms[sym]=(atoms[sym]||0)+(ns?parseInt(ns):1)*mult;i=k;}else{i++;}}}parse(f,1);return atoms;}
+function molarMass(f){var a=parseFormula(f),m=0;for(var el in a){if(!MM[el])return null;m+=MM[el]*a[el];}return m;}
+function parseEquation(raw){raw=raw.replace(/\u2192|->/g,'=');var p=raw.split('=');if(p.length!==2)return null;function pl(s){return s.split('+').map(function(x){return x.trim();}).filter(Boolean);}return{reactants:pl(p[0]),products:pl(p[1])};}
+var balancedEq=null;
+function balanceEquation(){
+  var raw=document.getElementById('eq-input').value.trim();
+  var res=document.getElementById('balance-result');
+  var eq=parseEquation(raw);
+  if(!eq||!eq.reactants.length||!eq.products.length){res.style.display='block';res.innerHTML='<div style="background:var(--coral-light);border:1.5px solid #f5c6c6;border-radius:8px;padding:16px;font-family:DM Mono,monospace;color:var(--coral)">\u2715 Format invalide &mdash; Ex : H2 + O2 = H2O</div>';return;}
+  var compounds=eq.reactants.concat(eq.products);
+  var allAtoms=[];compounds.forEach(function(c){Object.keys(parseFormula(c)).forEach(function(el){if(allAtoms.indexOf(el)<0)allAtoms.push(el);});});
+  var n=compounds.length,maxC=9,solution=null;
+  function tryCoeffs(current){
+    if(current.length===n){
+      for(var ai=0;ai<allAtoms.length;ai++){var el=allAtoms[ai],sum=0;
+        for(var i=0;i<eq.reactants.length;i++)sum+=current[i]*(parseFormula(eq.reactants[i])[el]||0);
+        for(var i=0;i<eq.products.length;i++)sum-=current[eq.reactants.length+i]*(parseFormula(eq.products[i])[el]||0);
+        if(sum!==0)return false;}return true;}
+    for(var v=1;v<=maxC;v++){current.push(v);if(tryCoeffs(current)){solution=current.slice();return true;}current.pop();}return false;}
+  tryCoeffs([]);
+  if(!solution){res.style.display='block';res.innerHTML='<div style="background:var(--coral-light);border:1.5px solid #f5c6c6;border-radius:8px;padding:16px;font-family:DM Mono,monospace;color:var(--coral)">\u2715 Impossible \u00e0 \u00e9quilibrer (coeff \u22649) &mdash; V\u00e9rifiez la formule.</div>';return;}
+  var bal=eq.reactants.map(function(c,i){return(solution[i]>1?solution[i]:'')+c;}).join(' + ')+' \u2192 '+eq.products.map(function(c,i){return(solution[eq.reactants.length+i]>1?solution[eq.reactants.length+i]:'')+c;}).join(' + ');
+  var rxnType='';
+  if(eq.reactants.indexOf('O2')>=0&&(eq.products.indexOf('CO2')>=0||eq.products.indexOf('H2O')>=0))rxnType='\uD83D\uDD25 Combustion';
+  else if(eq.reactants.length===1&&eq.products.length>1)rxnType='\uD83D\uDCA5 D\u00e9composition';
+  else if(eq.products.length===1&&eq.reactants.length>1)rxnType='\uD83D\uDCE6 Synth\u00e8se';
+  else rxnType='\u2697 R\u00e9action g\u00e9n\u00e9rale';
+  res.style.display='block';
+  res.innerHTML='<div style="background:var(--green-light);border:1.5px solid #b3ddb8;border-radius:8px;padding:18px 20px"><div style="font-family:DM Mono,monospace;font-size:17px;font-weight:600;color:var(--green);word-break:break-all">'+bal+'</div><div style="font-size:12px;color:var(--green);margin-top:8px">'+rxnType+' &nbsp;\u00b7 Coefficients : '+solution.join(' : ')+'</div></div>';
+  balancedEq={eq:eq,solution:solution,compounds:compounds};
+  populateStoich();populateThermoInputs();
+  document.getElementById('stoich-panel').style.display='block';
+  document.getElementById('thermo-panel').style.display='block';
+}
+function populateStoich(){var sel=document.getElementById('ref-compound');sel.innerHTML='';balancedEq.eq.reactants.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c+' (r\u00e9actif)';sel.appendChild(o);});}
+function calcStoich(){
+  var refIdx=parseInt(document.getElementById('ref-compound').value);
+  var amount=parseFloat(document.getElementById('ref-amount').value);
+  var unit=document.getElementById('ref-unit').value;
+  var eq=balancedEq.eq,solution=balancedEq.solution,compounds=balancedEq.compounds;
+  var mmRef=molarMass(compounds[refIdx]);
+  var nRef=unit==='g'?amount/(mmRef||1):unit==='mmol'?amount/1000:amount;
+  var coeffRef=solution[refIdx];
+  var rows='';
+  compounds.forEach(function(c,i){
+    var n=(nRef/coeffRef)*solution[i],mm=molarMass(c);
+    var side=i<eq.reactants.length?'<span style="color:var(--coral);font-size:11px">R\u00e9actif</span>':'<span style="color:var(--green);font-size:11px">Produit</span>';
+    rows+='<tr '+(i===refIdx?'style="background:var(--accent-pale)"':'')+'><td style="padding:8px 12px;border-bottom:1px solid var(--border);font-family:DM Mono,monospace;font-weight:600">'+solution[i]+(solution[i]>1?'':'')+c+'</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center">'+side+'</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-family:DM Mono,monospace">'+(mm?mm.toFixed(3):'?')+' g/mol</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-family:DM Mono,monospace"><strong>'+n.toFixed(4)+'</strong> mol</td><td style="padding:8px 12px;border-bottom:1px solid var(--border);text-align:center;font-family:DM Mono,monospace">'+(mm?'<strong>'+(n*mm).toFixed(4)+'</strong> g':'&mdash;')+'</td></tr>';
+  });
+  var res=document.getElementById('stoich-result');res.style.display='block';
+  res.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="padding:8px 12px;background:var(--accent);color:white;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-family:DM Mono,monospace;text-align:left">Compos\u00e9</th><th style="padding:8px 12px;background:var(--accent);color:white;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-family:DM Mono,monospace">R\u00f4le</th><th style="padding:8px 12px;background:var(--accent);color:white;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-family:DM Mono,monospace">M (g/mol)</th><th style="padding:8px 12px;background:var(--accent);color:white;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-family:DM Mono,monospace">n (mol)</th><th style="padding:8px 12px;background:var(--accent);color:white;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;font-family:DM Mono,monospace">m (g)</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function populateThermoInputs(){
+  var html='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:14px">';
+  balancedEq.compounds.forEach(function(c,i){
+    var side=i<balancedEq.eq.reactants.length?'R\u00e9actif':'Produit';
+    html+='<div style="background:var(--off-white);border:1px solid var(--border);border-radius:7px;padding:12px"><div style="font-family:DM Mono,monospace;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px">'+c+' <span style="font-size:10px;color:var(--ink-muted)">('+side+')</span></div><div style="margin-bottom:6px"><label style="display:block;font-size:11px;margin-bottom:3px">\u0394H\u00b0f (kJ/mol)</label><input type="number" id="dHf_'+i+'" placeholder="0" step="any" style="width:100%;padding:6px 10px;border:1.5px solid var(--border-strong);border-radius:5px;font-family:DM Mono,monospace;font-size:13px;background:var(--white);outline:none"/></div><div><label style="display:block;font-size:11px;margin-bottom:3px">\u0394G\u00b0f (kJ/mol)</label><input type="number" id="dGf_'+i+'" placeholder="0" step="any" style="width:100%;padding:6px 10px;border:1.5px solid var(--border-strong);border-radius:5px;font-family:DM Mono,monospace;font-size:13px;background:var(--white);outline:none"/></div></div>';
+  });
+  html+='</div>';
+  document.getElementById('thermo-inputs').innerHTML=html;
+}
+function calcThermo(){
+  var T=parseFloat(document.getElementById('thermo-temp').value)||298.15,R=8.314e-3,dH=0,dG=0;
+  balancedEq.compounds.forEach(function(c,i){
+    var coeff=balancedEq.solution[i],sign=i<balancedEq.eq.reactants.length?-1:1;
+    dH+=sign*coeff*(parseFloat(document.getElementById('dHf_'+i).value)||0);
+    dG+=sign*coeff*(parseFloat(document.getElementById('dGf_'+i).value)||0);
+  });
+  var K=Math.exp(-dG/(R*T)),exo=dH<0,spont=dG<0;
+  var fmtK=Math.abs(K)>1e6||Math.abs(K)<1e-4?K.toExponential(3):K.toFixed(4);
+  var res=document.getElementById('thermo-result');res.style.display='block';
+  res.innerHTML='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><div style="background:'+(exo?'var(--green-light)':'var(--coral-light)')+';border-radius:8px;padding:16px;text-align:center"><div style="font-family:DM Mono,monospace;font-size:11px;color:var(--ink-muted);margin-bottom:4px">\u0394H\u00b0rxn</div><div style="font-size:20px;font-weight:700;color:'+(exo?'var(--green)':'var(--coral)')+'">'+dH.toFixed(2)+' kJ/mol</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px">'+(exo?'\uD83D\uDD25 Exothermique':'\u2744 Endothermique')+'</div></div><div style="background:'+(spont?'var(--green-light)':'var(--amber-light)')+';border-radius:8px;padding:16px;text-align:center"><div style="font-family:DM Mono,monospace;font-size:11px;color:var(--ink-muted);margin-bottom:4px">\u0394G\u00b0rxn</div><div style="font-size:20px;font-weight:700;color:'+(spont?'var(--green)':'var(--amber)')+'">'+dG.toFixed(2)+' kJ/mol</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px">'+(spont?'\u2713 Spontan\u00e9e':'\u26a0 Non spontan\u00e9e')+'</div></div><div style="background:var(--accent-pale);border-radius:8px;padding:16px;text-align:center"><div style="font-family:DM Mono,monospace;font-size:11px;color:var(--ink-muted);margin-bottom:4px">K \u00e9quilibre</div><div style="font-size:20px;font-weight:700;color:var(--accent)">'+fmtK+'</div><div style="font-size:11px;color:var(--ink-muted);margin-top:4px">'+(K>1?'\u2192 Produits favoris\u00e9s':'\u2190 R\u00e9actifs favoris\u00e9s')+'</div></div></div><div style="margin-top:8px;font-family:DM Mono,monospace;font-size:11px;color:var(--ink-muted)">T = '+T+' K &nbsp;\u00b7 K = exp(\u2212\u0394G\u00b0/RT)</div>';
+}
+function setEx(val){document.getElementById('eq-input').value=val;balanceEquation();}
+function clearAll(){document.getElementById('eq-input').value='';document.getElementById('balance-result').style.display='none';document.getElementById('stoich-panel').style.display='none';document.getElementById('thermo-panel').style.display='none';balancedEq=null;}
+
+//]]>
+</script>
+</body>
+</html>
